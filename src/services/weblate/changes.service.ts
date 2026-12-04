@@ -7,6 +7,7 @@ import {
   type Change,
   type PaginatedChangeList
 } from '../../client';
+import { resultsOf } from './results';
 
 @Injectable()
 export class WeblateChangesService {
@@ -39,7 +40,7 @@ export class WeblateChangesService {
       const changeList = response.data as PaginatedChangeList;
       
       return {
-        results: changeList.results || [],
+        results: resultsOf<Change>(changeList),
         count: changeList.count || 0,
         next: changeList.next || undefined,
         previous: changeList.previous || undefined,
@@ -66,24 +67,12 @@ export class WeblateChangesService {
       
       const changeList = response.data as any;
       
-      // Handle different response formats
-      if (Array.isArray(changeList)) {
-        return {
-          results: changeList,
-          count: changeList.length,
-        };
-      }
-      
-      if (changeList && changeList.results) {
-        return {
-          results: changeList.results || [],
-          count: changeList.count || 0,
-          next: changeList.next || undefined,
-          previous: changeList.previous || undefined,
-        };
-      }
-      
-      return { results: [], count: 0 };
+      return {
+        results: resultsOf<Change>(changeList),
+        count: changeList.count || 0,
+        next: changeList.next || undefined,
+        previous: changeList.previous || undefined,
+      };
     } catch (error) {
       this.logger.error(`Failed to get changes for project ${projectSlug}`, error);
       throw new Error(`Failed to get project changes: ${error.message}`);
@@ -110,24 +99,12 @@ export class WeblateChangesService {
       
       const changeList = response.data as any;
       
-      // Handle different response formats
-      if (Array.isArray(changeList)) {
-        return {
-          results: changeList,
-          count: changeList.length,
-        };
-      }
-      
-      if (changeList && changeList.results) {
-        return {
-          results: changeList.results || [],
-          count: changeList.count || 0,
-          next: changeList.next || undefined,
-          previous: changeList.previous || undefined,
-        };
-      }
-      
-      return { results: [], count: 0 };
+      return {
+        results: resultsOf<Change>(changeList),
+        count: changeList.count || 0,
+        next: changeList.next || undefined,
+        previous: changeList.previous || undefined,
+      };
     } catch (error) {
       this.logger.error(
         `Failed to get changes for component ${componentSlug} in project ${projectSlug}`,
@@ -158,7 +135,7 @@ export class WeblateChangesService {
       const changeList = response.data as PaginatedChangeList;
       
       return {
-        results: changeList.results || [],
+        results: resultsOf<Change>(changeList),
         count: changeList.count || 0,
         next: changeList.next || undefined,
         previous: changeList.previous || undefined,

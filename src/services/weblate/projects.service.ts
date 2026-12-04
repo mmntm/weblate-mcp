@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { WeblateClientService } from '../weblate-client.service';
 import { projectsList, projectsRetrieve, type Project } from '../../client';
+import { resultsOf } from './results';
 
 @Injectable()
 export class WeblateProjectsService {
@@ -13,20 +14,7 @@ export class WeblateProjectsService {
       const client = this.weblateClientService.getClient();
       const response = await projectsList({ client });
 
-      // The generated client returns the response with data field
-      const projects = response.data;
-
-      // Check if response.data is an array directly (some APIs return array directly)
-      if (Array.isArray(projects)) {
-        return projects;
-      }
-
-      // Check if response.data.results exists (paginated response)
-      if (projects && Array.isArray(projects.results)) {
-        return projects.results;
-      }
-
-      return [];
+      return resultsOf<Project>(response.data);
     } catch (error) {
       this.logger.error('Failed to list projects', error);
       throw new Error(`Failed to list projects: ${error.message}`);

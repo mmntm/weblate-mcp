@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { WeblateClientService } from '../weblate-client.service';
 import { projectsLanguagesRetrieve, type Language } from '../../client';
+import { bareListOf } from './results';
 
 @Injectable()
 export class WeblateLanguagesService {
@@ -15,25 +16,8 @@ export class WeblateLanguagesService {
         client,
         path: { slug: projectSlug }
       });
-      
-      // Handle different response formats
-      const languages = response.data as any;
-      
-      if (Array.isArray(languages)) {
-        return languages;
-      }
-      
-      // If it's a paginated response
-      if (languages && languages.results && Array.isArray(languages.results)) {
-        return languages.results;
-      }
-      
-      // If it's a single language, wrap it in an array
-      if (languages && typeof languages === 'object') {
-        return [languages];
-      }
-      
-      return [];
+
+      return bareListOf<Language>(response.data);
     } catch (error) {
       this.logger.error(
         `Failed to list languages for project ${projectSlug}`,
