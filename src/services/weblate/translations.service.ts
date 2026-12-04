@@ -1,7 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { WeblateClientService } from '../weblate-client.service';
-import { unitsList, unitsPartialUpdate, translationsUnitsRetrieve, type Unit, type PaginatedUnitList, type UnitsListData, type TranslationsUnitsRetrieveData } from '../../client';
+import { unitsList, unitsPartialUpdate, type Unit, type PaginatedUnitList, type UnitsListData } from '../../client';
 import { SearchIn } from '../../types';
+import { resultsOf } from './results';
 
 @Injectable()
 export class WeblateTranslationsService {
@@ -62,14 +63,10 @@ export class WeblateTranslationsService {
         ...options,
       });
       
-      if (response.error) {
-        throw new Error(`API error: ${JSON.stringify(response.error)}`);
-      }
-      
       const data = response.data as PaginatedUnitList;
       
       return {
-        results: data.results || [],
+        results: resultsOf<Unit>(data),
         count: data.count || 0,
         next: data.next || undefined,
         previous: data.previous || undefined,
@@ -399,12 +396,8 @@ export class WeblateTranslationsService {
         ...options,
       });
       
-      if (response.error) {
-        throw new Error(`API error: ${JSON.stringify(response.error)}`);
-      }
-      
       const data = response.data as PaginatedUnitList;
-      return data.results || [];
+      return resultsOf<Unit>(data);
     } catch (error) {
       this.logger.error(
         `Failed to search units with query "${searchQuery}" in ${projectSlug}/${componentSlug}/${languageCode}`,

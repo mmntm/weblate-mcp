@@ -30,7 +30,7 @@ This guide shows you how to configure and use the Weblate MCP (Model Context Pro
 ```
 
 3. **Environment Variables Required**:
-   - `WEBLATE_API_URL`: Your Weblate instance API endpoint (e.g., `https://hosted.weblate.org/api`)
+   - `WEBLATE_API_URL`: Your Weblate instance API endpoint (e.g., `https://hosted.weblate.org/api`). Configure the final API URL: redirects are not followed.
    - `WEBLATE_API_TOKEN`: Your Weblate API authentication token
 
 ### Getting Your Weblate API Token

@@ -31,10 +31,6 @@ export class WeblateStatisticsService {
         query: { format: 'json' },
       });
 
-      if (response.error) {
-        throw new Error(`Failed to get project statistics: ${response.error}`);
-      }
-
       return response.data;
     } catch (error) {
       this.logger.error(`Failed to get project statistics for ${projectSlug}`, error);
@@ -55,10 +51,6 @@ export class WeblateStatisticsService {
         },
         query: { format: 'json' },
       });
-
-      if (response.error) {
-        throw new Error(`Failed to get component statistics: ${response.error}`);
-      }
 
       return response.data;
     } catch (error) {
@@ -86,10 +78,6 @@ export class WeblateStatisticsService {
         query: { format: 'json' },
       });
 
-      if (response.error) {
-        throw new Error(`Failed to get translation statistics: ${response.error}`);
-      }
-
       return response.data;
     } catch (error) {
       this.logger.error(
@@ -111,10 +99,6 @@ export class WeblateStatisticsService {
         query: { format: 'json' },
       });
 
-      if (response.error) {
-        throw new Error(`Failed to get language statistics: ${response.error}`);
-      }
-
       return response.data;
     } catch (error) {
       this.logger.error(`Failed to get language statistics for ${languageCode}`, error);
@@ -132,10 +116,6 @@ export class WeblateStatisticsService {
         path: { username },
         query: { format: 'json' },
       });
-
-      if (response.error) {
-        throw new Error(`Failed to get user statistics: ${response.error}`);
-      }
 
       return response.data;
     } catch (error) {
